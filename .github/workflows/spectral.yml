@@ -13,3 +13,4 @@ jobs:
       - run: npm install -g @stoplight/spectral-cli
       - run: spectral lint exercitiu-api-3.yaml --fail-severity=error
       - run: spectral lint exercitiu-api-3.1.yaml --fail-severity=error
+        if always()
