@@ -1,0 +1,130 @@
+openapi: 3.0.3
+info:
+  title: Debt Collection API
+  version: 1.0.0
+  description: API for managing debtors, debts and payments.
+
+paths:
+  /debtors:
+    get:
+      summary: List all debtors
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+        - name: offset
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of debtors
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Debtor"
+
+  /debtors/{debtorId}:
+    get:
+      summary: Get one debtor
+      parameters:
+        - name: debtorId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The debtor
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Debtor"
+
+  /debts:
+    get:
+      summary: List debts of a debtor
+      parameters:
+        - name: debtorId
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+        - name: offset
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of debts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Debt"
+
+  /payments:
+    post:
+      summary: Register a payment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Payment"
+      responses:
+        "201":
+          description: Payment registered
+        "400":
+          description: Invalid request
+
+components:
+  schemas:
+    Debtor:
+      type: object
+      properties:
+        debtorId:
+          type: string
+        debtorName:
+          type: string
+        country:
+          type: string
+    Debt:
+      type: object
+      properties:
+        debtId:
+          type: string
+        debtorId:
+          type: string
+        totalDebt:
+          $ref: "#/components/schemas/Money"
+    Payment:
+      type: object
+      properties:
+        paymentId:
+          type: string
+        debtId:
+          type: string
+        paidAmount:
+          $ref: "#/components/schemas/Amount"
+    Money:
+      type: object
+      properties:
+        value:
+          type: number
+        currency:
+          type: string
+    Amount:
+      type: object
+      properties:
+        value:
+          type: number
+        currency:
+          type: string
